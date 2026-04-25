@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЖИ Көмекші — Студенттерге арналған платформа</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f7; color: #1a1a2e; }
+
+    /* NAV */
+    nav { background: #1a1a2e; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .nav-logo { color: #fff; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .nav-logo-dot { width: 10px; height: 10px; border-radius: 50%; background: #7f77dd; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 72px 32px 60px; text-align: center; }
+    .hero-badge { display: inline-block; background: rgba(127,119,221,0.2); border: 1px solid #7f77dd; border-radius: 20px; padding: 5px 16px; font-size: 13px; color: #afa9ec; margin-bottom: 24px; }
+    .hero h1 { font-size: 42px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 16px; }
+    .hero h1 span { color: #7f77dd; }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+    .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #7f77dd; color: #fff; border: none; border-radius: 10px; padding: 12px 28px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 12px 28px; font-size: 15px; cursor: pointer; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+    /* FEATURES */
+    .features { padding: 60px 32px; background: #f0f0f5; }
+    .section-title { text-align: center; font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .section-sub { text-align: center; font-size: 15px; color: #555; margin-bottom: 36px; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+    .feature-card { background: #fff; border: 1px solid #e0e0e8; border-radius: 16px; padding: 28px 24px; transition: box-shadow 0.2s; }
+    .feature-card:hover { box-shadow: 0 4px 24px rgba(127,119,221,0.12); }
+    .feature-icon { font-size: 32px; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 16px; font-weight: 600; color: #1a1a2e; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* ABOUT */
+    .about { padding: 60px 32px; background: #fff; max-width: 900px; margin: 0 auto; display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+    .about-text { flex: 1; min-width: 260px; }
+    .about-text h2 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 14px; }
+    .about-text p { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 12px; }
+    .about-stats { display: flex; gap: 28px; margin-top: 24px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 32px; font-weight: 700; color: #7f77dd; }
+    .stat-label { font-size: 13px; color: #888; }
+    .about-visual { flex: 1; min-width: 220px; background: linear-gradient(135deg, #eeedfe, #e1f5ee); border-radius: 20px; padding: 36px; text-align: center; }
+    .about-visual .big-icon { font-size: 72px; }
+    .about-visual p { font-size: 14px; color: #534ab7; margin-top: 12px; font-weight: 500; }
+
+    /* CHAT SECTION */
+    .chat-section { padding: 60px 32px; background: #f0f0f5; }
+    .chat-section h2 { text-align: center; font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .chat-section > p { text-align: center; font-size: 15px; color: #555; margin-bottom: 32px; }
+    .chat-wrapper { max-width: 680px; margin: 0 auto; }
+    .chat-box { border: 1px solid #e0e0e8; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    .chat-header { background: #1a1a2e; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+    .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: #7f77dd; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .chat-info .chat-title { color: #fff; font-size: 14px; font-weight: 600; }
+    .chat-info .chat-status { color: #9fe1cb; font-size: 12px; }
+    .chat-messages { padding: 20px; min-height: 260px; max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .msg { max-width: 80%; }
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
+    .msg-bubble { padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+    .msg.bot .msg-bubble { background: #f0f0f5; color: #1a1a2e; border-bottom-left-radius: 4px; }
+    .msg.user .msg-bubble { background: #7f77dd; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-time { font-size: 10px; color: #aaa; margin-top: 4px; padding: 0 4px; }
+    .msg.user .msg-time { text-align: right; }
+    .typing { display: flex; align-items: center; gap: 4px; padding: 12px 16px; background: #f0f0f5; border-radius: 16px; border-bottom-left-radius: 4px; width: fit-content; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #aaa; animation: bounce 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+    .quick-btns { padding: 8px 16px 14px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f0f0f5; }
+    .quick-btn { background: transparent; border: 1px solid #d0d0e0; border-radius: 20px; padding: 6px 14px; font-size: 12px; color: #555; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .quick-btn:hover { background: #eeedfe; color: #534ab7; border-color: #afa9ec; }
+    .chat-input-area { border-top: 1px solid #e8e8f0; padding: 14px 16px; display: flex; gap: 10px; }
+    .chat-input { flex: 1; background: #f5f5f9; border: 1px solid #e0e0e8; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #1a1a2e; outline: none; transition: border-color 0.2s; font-family: inherit; }
+    .chat-input:focus { border-color: #7f77dd; }
+    .send-btn { background: #7f77dd; border: none; border-radius: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: opacity 0.2s; }
+    .send-btn:hover { opacity: 0.85; }
+    .send-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* CONTACT */
+    .contact { padding: 60px 32px; background: #fff; text-align: center; }
+    .contact h2 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .contact p { font-size: 15px; color: #555; margin-bottom: 32px; }
+    .contact-form { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input, .contact-form textarea { width: 100%; background: #f5f5f9; border: 1px solid #e0e0e8; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #1a1a2e; outline: none; font-family: inherit; transition: border-color 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #7f77dd; }
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .contact-form button { background: #7f77dd; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
+    .contact-form button:hover { opacity: 0.85; }
+    .success-msg { display: none; background: #e1f5ee; color: #0f6e56; border-radius: 10px; padding: 12px 20px; font-size: 14px; font-weight: 500; }
+
+    /* FOOTER */
+    footer { background: #1a1a2e; padding: 28px 32px; text-align: center; }
+    footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+    footer a { color: #afa9ec; text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      nav { padding: 12px 16px; }
+      .nav-links { gap: 14px; }
+      .features, .chat-section, .contact { padding: 40px 16px; }
+      .about { padding: 40px 16px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><div class="nav-logo-dot"></div>ЖИ Көмекші</a>
+  <div class="nav-links">
+    <a href="#">Басты бет</a>
+    <a href="#features">Мүмкіндіктер</a>
+    <a href="#chat">ЖИ-чат</a>
+    <a href="#contact">Байланыс</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Жасанды интеллект платформасы</div>
+  <h1>Студенттерге арналған<br><span>ЖИ-көмекші</span></h1>
+  <p>Кез келген сұрағыңызға жауап беріп, оқуыңызға көмек беретін жасанды интеллект қызметі</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#chat">Сұрақ қою</a>
+    <a class="btn-secondary" href="#features">Толығырақ</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-title">Платформаның мүмкіндіктері</div>
+  <div class="section-sub">ЖИ-көмекші сізге не ұсынады?</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Чат көмекші</h3>
+      <p>Кез келген тақырыпта сұрақ қойып, жылдам және дәл жауап алыңыз</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>Оқу материалдары</h3>
+      <p>Тақырыптарды түсіндіру, мысалдар мен тест тапсырмалары</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <h3>Университет ақпараты</h3>
+      <p>Кесте, тапсырмалар және оқу үдерісі туралы ақпарат</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Ағылшын тілі</h3>
+      <p>Грамматика, сөздік қор, аударма және сөйлеу дағдылары</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background: #fff; padding: 60px 32px;">
+  <div class="about">
+    <div class="about-text">
+      <h2>Жоба туралы</h2>
+      <p>Бұл сайт «IT-инженерия жəне ЖИ» кафедрасының студенттері үшін жасалған. Мақсат — жасанды интеллект технологияларын күнделікті оқу үдерісіне енгізу.</p>
+      <p>ЖИ-көмекші тәулік бойы қолжетімді, сұрақтарыңызға жауап береді және оқуыңызды жеңілдетеді.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Қолжетімді</div></div>
+        <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Тақырып</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Сұрақтар</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="big-icon">🤖</div>
+      <p>Жасанды интеллект — болашақтың технологиясы</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="chat-section" id="chat">
+  <h2>ЖИ-көмекшімен сөйлесіңіз</h2>
+  <p>Сұрағыңызды жазыңыз немесе дайын сұрақтардың бірін таңдаңыз</p>
+  <div class="chat-wrapper">
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-info">
+          <div class="chat-title">ЖИ Көмекші</div>
+          <div class="chat-status">● Онлайн</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-bubble">Сәлем! Мен ЖИ-көмекшімін. Оқуға байланысты кез келген сұрағыңызға жауап беруге дайынмын. Не білгіңіз келеді? 🎓</div>
+          <div class="msg-time">Қазір</div>
+        </div>
+      </div>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="sendQuick('Сабаққа қалай дайындалу керек?')">Сабаққа дайындалу</button>
+        <button class="quick-btn" onclick="sendQuick('Жасанды интеллект дегеніміз не?')">ЖИ туралы</button>
+        <button class="quick-btn" onclick="sendQuick('Диплом жұмысына тақырып ұсын')">Диплом тақырыбы</button>
+        <button class="quick-btn" onclick="sendQuick('Ағылшын тілін үйренуге қалай бастау керек?')">Ағылшын тілі</button>
+      </div>
+      <div class="chat-input-area">
+        <input class="chat-input" id="chatInput" placeholder="Сұрағыңызды жазыңыз..." onkeydown="if(event.key==='Enter') sendMsg()" />
+        <button class="send-btn" onclick="sendMsg()">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Байланыс</h2>
+  <p>Сұрақтарыңыз бар ма? Бізге хабарлаңыз!</p>
+  <div class="contact-form">
+    <input type="text" id="formName" placeholder="Атыңыз" />
+    <input type="email" id="formEmail" placeholder="Email мекенжайыңыз" />
+    <textarea id="formMessage" placeholder="Хабарламаңыз..."></textarea>
+    <button onclick="submitForm()">Жіберу</button>
+    <div class="success-msg" id="successMsg">✅ Хабарламаңыз жіберілді! Жақында жауап береміз.</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025–2026 ЖИ Көмекші · <a href="#">«IT-инженерия жəне ЖИ» кафедрасы</a> · АЭБУ · ZhI 22051</p>
+</footer>
+
+<script>
+  const responses = {
+    'Сабаққа қалай дайындалу керек?': 'Сабаққа дайындалу үшін: \n1️⃣ Оқулықты алдын ала оқыңыз\n2️⃣ Конспект жазыңыз\n3️⃣ Сұрақтар дайындаңыз\n4️⃣ Топпен талқылаңыз\n\nЖүйелі дайындалу — жетістіктің кілті! 📖',
+    'Жасанды интеллект дегеніміз не?': 'Жасанды интеллект (ЖИ) — компьютерлік жүйелердің адамша ойлау қабілетін еліктеуі.\n\n🔹 Машиналық оқыту\n🔹 Нейрондық желілер\n🔹 Терең оқыту\n\nБұлардың бәрі ЖИ саласына жатады. 🤖',
+    'Диплом жұмысына тақырып ұсын': 'Мынадай тақырыптарды ұсынамын:\n\n📌 "Машиналық оқытуды медицинада қолдану"\n📌 "Чат-боттарды жасау технологиялары"\n📌 "ЖИ арқылы білім беруді жетілдіру"\n📌 "Компьютерлік көру жүйесі"\n\nҚай бағыт сізге қызықты? 🎓',
+    'Ағылшын тілін үйренуге қалай бастау керек?': 'Ағылшын тілін үйрену үшін:\n\n1️⃣ Duolingo немесе Babbel қосымшасын пайдаланыңыз\n2️⃣ Күн сайын 15-30 минут жаттығыңыз\n3️⃣ Ағылшынша фильм, подкаст тыңдаңыз\n4️⃣ Сөздік жазыңыз\n\nТұрақтылық — табыстың кілті! 🌐',
+  };
+
+  function defaultReply(text) {
+    const t = text.toLowerCase();
+    if (t.includes('сәлем') || t.includes('салем') || t.includes('привет') || t.includes('hello')) return 'Сәлем! Сізге қалай көмектесе аламын? 😊';
+    if (t.includes('рахмет') || t.includes('спасибо') || t.includes('thank')) return 'Өтінемін! Тағы сұрақтарыңыз болса, сұраңыз 😊';
+    if (t.includes('кесте') || t.includes('расписание')) return 'Сабақ кестесін университет сайтынан немесе деканатта тексере аласыз.';
+    if (t.includes('математик') || t.includes('физик')) return 'Бұл пән бойынша оқулықты қарап, профессорыңыздан кеңес алуды ұсынамын. Нақты сұрағыңыз болса — жазыңыз! 📐';
+    return 'Өте қызықты сұрақ! Бұл тақырып бойынша толығырақ оқулықтан немесе профессорыңыздан сұрауыңызды ұсынамын. Тағы бір сұрағыңыз бар ма? 🤔';
+  }
+
+  function now() {
+    return new Date().toLocaleTimeString('kk-KZ', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function addMsg(text, who) {
+    const el = document.getElementById('chatMessages');
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    const formatted = text.replace(/\n/g, '<br>');
+    d.innerHTML = `<div class="msg-bubble">${formatted}</div><div class="msg-time">${now()}</div>`;
+    el.appendChild(d);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function showTyping() {
+    const el = document.getElementById('chatMessages');
+    const d = document.createElement('div');
+    d.className = 'msg bot'; d.id = 'typingIndicator';
+    d.innerHTML = '<div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+    el.appendChild(d);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addMsg(text, 'user');
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      const reply = responses[text] || defaultReply(text);
+      addMsg(reply, 'bot');
+    }, 900);
+  }
+
+  function sendQuick(text) {
+    addMsg(text, 'user');
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      const reply = responses[text] || defaultReply(text);
+      addMsg(reply, 'bot');
+    }, 900);
+  }
+
+  function submitForm() {
+    const name = document.getElementById('formName').value.trim();
+    const email = document.getElementById('formEmail').value.trim();
+    const message = document.getElementById('formMessage').value.trim();
+    if (!name || !email || !message) { alert('Барлық өрістерді толтырыңыз!'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('formName').value = '';
+    document.getElementById('formEmail').value = '';
+    document.getElementById('formMessage').value = '';
+    setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 4000);
+  }
+</script>
+
+</body>
+</html>
